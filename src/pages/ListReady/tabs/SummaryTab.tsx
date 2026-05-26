@@ -55,53 +55,80 @@ const summaryData: SummaryGroup[] = [
 
 export default function SummaryTab() {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm">
+    <div className="overflow-x-auto rounded-2xl overflow-hidden">
+      <table className="w-full min-w-[960px]">
         <thead>
-          <tr className="bg-blue-50">
-            <th className="text-left px-4 py-3 font-medium text-slate-600 min-w-[220px]">
+          <tr
+            style={{
+              height: '52px',
+              background: 'linear-gradient(90deg, #8DBCFF 0%, #A4F2FF 100%)',
+              boxShadow: 'inset -5px -7px 14px 0px #CEF2FA, inset 5px 5px 5px 0px rgba(211,235,255,0.84), 5px 5px 10px 0px rgba(112,181,245,0.4)',
+              borderRadius: '6px 6px 0px 0px',
+              border: '1px solid #FFFFFF',
+            }}
+          >
+            <th
+              className="text-left px-6 min-w-[320px]"
+              style={{ fontFamily: 'Inter, sans-serif', fontWeight: 500, fontSize: '16px', color: '#1B3366' }}
+            >
               Key Areas Report
             </th>
             {PHASES.map((p) => (
               <th
                 key={p}
-                className="text-center px-2 py-3 font-medium text-slate-600 w-16 whitespace-nowrap"
+                className="text-center px-3 whitespace-nowrap"
+                style={{ fontFamily: 'Inter, sans-serif', fontWeight: 500, fontSize: '16px', color: '#1B3366' }}
               >
                 Phase {p}
               </th>
             ))}
-            <th className="text-left px-4 py-3 font-medium text-slate-600 min-w-[180px]">
+            <th
+              className="text-left px-4 min-w-[200px]"
+              style={{ fontFamily: 'Inter, sans-serif', fontWeight: 500, fontSize: '16px', color: '#1B3366' }}
+            >
               ODM Functional
             </th>
-            <th className="text-center px-4 py-3 font-medium text-slate-600 w-28">Status</th>
+            <th
+              className="text-center px-4 min-w-[110px]"
+              style={{ fontFamily: 'Inter, sans-serif', fontWeight: 500, fontSize: '16px', color: '#1B3366' }}
+            >
+              Status
+            </th>
           </tr>
         </thead>
         <tbody>
           {summaryData.map((group) => (
             <Fragment key={group.group}>
-              <tr className="bg-blue-50/60">
-                <td colSpan={11} className="px-4 py-2 font-medium text-slate-700">
+              <tr style={{ background: 'rgba(186,219,255,0.45)' }}>
+                <td colSpan={11} className="px-6 py-[9px] font-semibold text-slate-600" style={{ fontSize: '16px' }}>
                   {group.group}
                 </td>
               </tr>
               {group.rows.map((row) => (
-                <tr
-                  key={row.name}
-                  className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
-                >
-                  <td className="px-4 py-3 text-slate-700">{row.name}</td>
+                <tr key={row.name} style={{ background: '#FFFFFF', borderBottom: '1px solid #E2EEFF' }}>
+                  <td className="px-6 py-[12px] text-slate-700" style={{ fontSize: '16px' }}>{row.name}</td>
                   {PHASES.map((p) => (
-                    <td key={p} className="text-center px-2 py-3">
+                    <td key={p} className="text-center px-3 py-[12px]" style={{ fontSize: '16px' }}>
                       {row.phases.includes(p) && (
-                        <span className="text-slate-600 font-medium">V</span>
+                        <span className="text-slate-600 font-semibold">V</span>
                       )}
                     </td>
                   ))}
-                  <td className="px-4 py-3 text-slate-500 text-xs">{row.odmFunctional}</td>
-                  <td className="px-4 py-3 text-center">
+                  <td className="px-4 py-[12px] text-slate-500" style={{ fontSize: '15px' }}>{row.odmFunctional}</td>
+                  <td className="px-4 py-[12px] text-center">
                     <Badge
                       variant="outline"
-                      className="border-blue-400 text-blue-500 hover:bg-blue-50"
+                      style={{
+                        fontFamily: 'Inter, sans-serif',
+                        fontWeight: 400,
+                        fontSize: '14px',
+                        padding: '3px 10px',
+                        color: '#2563EB',
+                        fontStyle: 'normal',
+                        textTransform: 'none',
+                        borderColor: '#93C5FD',
+                        borderRadius: '8px',
+                      }}
                     >
                       待處理
                     </Badge>
