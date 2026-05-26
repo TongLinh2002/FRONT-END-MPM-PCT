@@ -35,7 +35,7 @@ describe('Router navigation', () => {
         </Routes>
       </MemoryRouter>
     )
-    expect(screen.getByText(/Summary|coming soon/)).toBeInTheDocument()
+    expect(screen.getByText('Key Areas Report')).toBeInTheDocument()
   })
 
   it('root / redirects to /list-ready/summary', () => {
